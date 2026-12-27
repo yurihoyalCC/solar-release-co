@@ -65,14 +65,20 @@ if (mode === 'base') {
   // ---- footer: navy band with the site's own lines
   const F = `${A}/global/components/Footer_kbgakgyt`;
   let fsx = rd(`${F}/structure.jsx`);
-  fsx = fsx.replace(/html: '[^\n]*',\n/, `html: '<p>Solar Release Co. — Consumer advocacy organization. Not a law firm.</p><p>&copy; 2026 Solar Release Co. All rights reserved.</p>',\n`);
-  if (!fsx.includes('Consumer advocacy')) throw new Error('footer text not replaced');
+  const legal = JSON.parse(rd('/tmp/gen/legal.json'));
+  const e = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const fhtml = legal.footerDisclosure.split('\n').map((l) => `<p>${e(l)}</p>`).join('')
+    + '<p>&nbsp;</p><p><a href="/terms-of-service">Terms of Service</a> &middot; <a href="/privacy-policy">Privacy Policy</a> &middot; <a href="/refund-policy">Refund Policy</a> &middot; <a href="/accessibility-statement">Accessibility Statement</a></p>'
+    + '<p>Phone: (855) 396-5090 &middot; Email: clientcare@solarreleaseco.com</p><p>Office Address: 1724 S Luster Ave, Springfield, MO 65804</p>'
+    + '<p>&copy; 2026 Solar Release Co. All rights reserved.</p>';
+  fsx = fsx.replace(/html: '[^\n]*',\n/, () => `html: ${JSON.stringify(fhtml)},\n`);
+  if (!fsx.includes('SERVICE SCOPE DISCLOSURE')) throw new Error('footer text not replaced');
   wr(`${F}/structure.jsx`, fsx);
   let fst = rd(`${F}/style.css`);
-  fst = fst.replace('color: var(--wst-paragraph-3-color);', 'color: var(--wst-base-1-color);').replace('--backgroundColor: var(--wst-base-1-color);', '--backgroundColor: var(--wst-base-2-color);');
+  fst = fst.replace('color: var(--wst-paragraph-3-color);', 'color: var(--wst-base-1-color);').replace('text-align: center;', 'text-align: start;').replace('--backgroundColor: var(--wst-base-1-color);', '--backgroundColor: var(--wst-base-2-color);');
   wr(`${F}/style.css`, fst);
   let fl = rd(`${F}/layout.css`);
-  fl = fl.replace('width: 36.57%;', 'width: 60%;');
+  fl = fl.replace('width: 36.57%;', 'width: 80%;');
   wr(`${F}/layout.css`, fl);
   console.log('base applied');
 }

@@ -1,0 +1,79 @@
+{
+ "terms": {
+  "title": "Terms of Service",
+  "blocks": [
+   {
+    "st": "p2",
+    "text": "1. Overview\nSolar Release Co. is a consumer advocacy and case management company that assists homeowners with documentation review, dispute preparation, and case organization related to residential solar transactions.\nSolar Release Co. is not a law firm and does not provide legal advice or legal representation.\nBy accessing this website or engaging our services, you agree to these Terms of Service. If you do not agree, please do not use this website or our services.\n2. Scope of Services\nSolar Release Co. provides the following:\nCase intake and client interviews\nReview and organization of solar-related documents\nIdentification of potential misrepresentations or disclosure concerns\nPreparation of written findings summaries\nDocumentation and case-material preparation for dispute or escalation\nCase coordination and client communications\nSecure document handling and storage\nWe are not a law firm. Any legal analysis or representation is provided solely through independent licensed attorneys (e.g., WHM Law) with whom clients may independently engage.\n3. Flat Fee Resolution Pricing\nFees charged by Solar Release Co. are fixed and non-contingent and apply solely to consumer advocacy and case management services.\nFees are not based on outcomes and are not tied to the success or failure of any dispute, complaint, or escalation.\nTier 1 — Standard Case Audit & Review: $6,950\nIncludes:\nFull case intake and document review\nFactual summary creation\nAdministrative assistance with regulatory filing (CFPB, FTC)\nCorrespondence organization and case tracking\nTier 2 — Escalated/Complex Case: $8,050\nIncludes all Tier 1 services, plus:\nExpedited document processing\nEnhanced coordination with third-party legal counsel\nAdditional research for missing documentation or UCC filings\nPriority administrative support for escalated cases\n4. Refund Policy\nRefund eligibility, if any, is governed by the Client Service Agreement and depends on the stage of service delivery.\nDue to the immediate commencement of administrative and investigative services upon enrollment, refunds may be limited or unavailable once work has begun.\n5. Document Submission Requirements\nClients are required to submit the following to initiate services:\nSolar Installation Agreement\nFinance/Loan Agreement\nUtility Bills (before and after installation)\nPhoto or evidence of misrepresentation\nSigned Vendor Agreement\nFailure to submit these may delay or prevent case processing and affect eligibility for refunds\n6. Communication and Consent\nBy engaging our services or submitting your information, you consent to be contacted via phone, email, or SMS by Solar Release Co. and its affiliates. Standard messaging rates may apply. You may revoke this consent at any time.\n7. Legal Disclaimers\nSolar Release Co. is a DBA of Asset Defense LLC. We are not a law firm.\nLegal services are coordinated through independent licensed attorneys.\nResults are not guaranteed.\nInformation on this website is for educational and informational purposes only.\nSubmitting an inquiry does not create an attorney-client relationship.\n8. Modifications\nSolar Release Co. reserves the right to update these Terms of Service at any time. Continued use of the website or services indicates your acceptance of any changes."
+   }
+  ]
+ },
+ "privacy": {
+  "title": "Privacy Policy",
+  "blocks": [
+   {
+    "st": "p2",
+    "text": "Solar Release Co. (“we,” “our,” or “us”) respects your privacy and is committed to protecting your personal information.\n1. Information We Collect\nPersonal information: Name, phone, email, address, uploaded contracts, and case-related documentation.\nTechnical information: IP address, browser type, cookies, and analytics data.\nCommunication history: Records of calls, emails, texts, and case management notes.\n2. How We Use Your Information\nTo provide you with administrative support, document preparation, and case management services.\nTo facilitate coordination with independent attorneys (if applicable).\nTo communicate with you regarding your case status, service updates, or account requirements.\nFor internal analytics, quality assurance, and service improvement.\n3. Sharing of Information\nService Providers: We may share data with independent third-party partners (such as independent law firms, payment processors, or CRM providers) solely as necessary to deliver our services.\nLegal Compliance: Information may be disclosed if required by law or subpoena.\nNo Sale of Data: We do not sell or rent personal data to unaffiliated third parties for marketing purposes.\nSMS Consent: Mobile information and text messaging originator opt-in data will not be shared with any third parties/affiliates for marketing/promotional purposes.\n4. Security\nWe maintain industry-standard security measures to protect your personal information. However, no system is 100% secure, and we cannot guarantee absolute protection.\n5. Consent\nBy using our site, you consent to this Privacy Policy and the collection/use of your data as outlined.\nDisclaimer\nSolar Release Co. is a consumer advocacy and case management company. We are not a law firm and do not provide legal advice. All legal services are provided exclusively by independent licensed attorneys. Outcomes are not guaranteed. Results vary depending on individual circumstances. We make every effort to ensure the accuracy of information provided on this site; however, we do not warrant or guarantee completeness, accuracy, or reliability. Use of this site and services is at your own risk.\nMarketing & Communication Disclosure\nBy submitting your information on this website, you agree to be contacted by Solar Release Co. regarding your account and services via phone, email, or text message (including autodialer or prerecorded messages). Consent is not a condition of purchase. You may opt out at any time.\nWe may track user behavior on this website for analytics, retargeting, and advertising purposes using cookies and pixels. By using this site, you consent to these practices.\nTerms of Use (Key Points)\nYou agree not to misuse this site or attempt unauthorized access.\nWe reserve the right to deny service or remove access for any abusive behavior.\nAll content on this site is owned by Solar Release Co. and may not be copied, redistributed, or used without permission.\nThese Terms are governed by the laws of Missouri (or your home state of incorporation)."
+   }
+  ]
+ },
+ "refund": {
+  "title": "Refund Policy",
+  "blocks": [
+   {
+    "st": "p2",
+    "text": "Refund eligibility, if any, is governed by the Client Service Agreement and depends on the stage of service delivery.\nDue to the immediate commencement of administrative and investigative services upon enrollment, refunds may be limited or unavailable once work has begun."
+   }
+  ]
+ },
+ "accessibility": {
+  "title": "Accessibility Statement",
+  "blocks": [
+   {
+    "st": "p2",
+    "text": "The purpose of the following template is to assist you in writing your accessibility statement. Please note that you are responsible for ensuring that your site's statement meets the requirements of the local law in your area or region.\n*Note: This page currently has two sections. Once you complete editing the Accessibility Statement below, you need to delete this section.\nTo learn more about this, check out our article “Accessibility: Adding an Accessibility Statement to Your Site”."
+   },
+   {
+    "st": "p2",
+    "text": "This statement was last updated on 2/1/2026.\nWe at Solar Release Co. are working to make our site solarreleaseco.com accessible to people with disabilities."
+   },
+   {
+    "st": "h5",
+    "text": "What web accessibility is"
+   },
+   {
+    "st": "p2",
+    "text": "An accessible site allows visitors with disabilities to browse the site with the same or a similar level of ease and enjoyment as other visitors. This can be achieved with the capabilities of the system on which the site is operating, and through assistive technologies."
+   },
+   {
+    "st": "h5",
+    "text": "Accessibility adjustments on this site"
+   },
+   {
+    "st": "p2",
+    "text": "We have adapted this site in accordance with WCAG [2.0 / 2.1 / 2.2 - select relevant option] guidelines, and have made the site accessible to the level of [A / AA / AAA - select relevant option]. This site's contents have been adapted to work with assistive technologies, such as screen readers and keyboard use. As part of this effort, we have also [remove irrelevant information]:"
+   },
+   {
+    "st": "p2",
+    "text": "Used the Accessibility Wizard to find and fix potential accessibility issues\nSet the language of the site\nSet the content order of the site’s pages\nDefined clear heading structures on all of the site’s pages\nAdded alternative text to images\nImplemented color combinations that meet the required color contrast\nReduced the use of motion on the site\nEnsured all videos, audio, and files on the site are accessible"
+   },
+   {
+    "st": "h5",
+    "text": "Declaration of partial compliance with the standard due to third-party content [only add if relevant]"
+   },
+   {
+    "st": "p2",
+    "text": "The accessibility of certain pages on the site depend on contents that do not belong to the organization, and instead belong to [enter relevant third-party name]. The following pages are affected by this: [list the URLs of the pages]. We therefore declare partial compliance with the standard for these pages."
+   },
+   {
+    "st": "h5",
+    "text": "Requests, issues, and suggestions"
+   },
+   {
+    "st": "p2",
+    "text": "If you find an accessibility issue on the site, or if you require further assistance, you are welcome to contact us through the organization's accessibility coordinator:\nMichael Hoyal\n855-396-5090\nclientcare@solarrelaseco.com"
+   }
+  ]
+ },
+ "footerDisclosure": "SERVICE SCOPE DISCLOSURE\nSolar Release Co. is not a law firm and does not provide legal advice.\nWe provide consumer advocacy, documentation assistance, and case management services.\nLegal services, when required, are provided by independent, licensed attorneys.\nFees paid to Solar Release Co. cover administrative, investigative, and case management services and are not contingent upon legal outcomes.\nESCALATION & REFERRAL DISCLOSURE\nIn certain situations, a client’s matter may require further review by a licensed attorney. In those instances, clients may independently choose to engage an attorney of their choosing.\nAt the client’s request, Solar Release Co. may assist with case handoff and documentation coordination as part of its consumer advocacy services. Any attorney engagement is governed by a separate agreement directly between the client and the attorney.\nSolar Release Co. does not provide, control, supervise, or influence attorney services, advice, strategy, or outcomes.\nNO GUARANTEES DISCLOSURE\nNot all solar contracts qualify for cancellation, modification, or relief. Outcomes vary based on individual circumstances, contract terms, and third-party decision-makers.\nNo specific result or resolution is promised or guaranteed.\nRELATIONSHIP DISCLOSURE\nCommunications with Solar Release Co. through this website, email, text message, or telephone do not create an attorney–client relationship.\nAny professional relationship beyond consumer advocacy services exists only between the client and the independently selected service provider.\nFEE & REFUND DISCLOSURE\nFees charged by Solar Release Co. are fixed, non-contingent, and apply solely to consumer advocacy and case management services.\nFees are not based on outcomes and are not tied to the success or failure of any dispute, complaint, or escalation.\nRefund eligibility, if any, is governed by the Client Service Agreement and depends on the stage of service delivery.\nINFORMATION DISCLOSURE\nAll information provided by Solar Release Co. is for general informational purposes related to consumer advocacy and dispute awareness.\nSolar Release Co. does not advise clients on whether to make, stop, or withhold payments related to any solar contract, loan, or obligation.\nClients are encouraged to consult appropriate professionals regarding financial, contractual, or technical decisions.\nCOMMUNICATIONS & CONSENT DISCLOSURE\nBy submitting information through this website or selecting actions such as “Submit” or “Get Help Now,” you consent to being contacted by Solar Release Co. via telephone, email, and/or text message regarding scheduling, intake, and case review, in accordance with our Privacy Policy and Terms of Service.\nMessage and data rates may apply. Messaging frequency may vary. Consent is not a condition of receiving services and may be revoked at any time.\nAFFILIATION DISCLAIMER\nSolar Release Co. is not affiliated with, endorsed by, or authorized by any solar panel manufacturer, installer, lender, financing company, or utility provider.\nAll trademarks, logos, and brand names referenced are the property of their respective owners.\nPLATFORM DISCLAIMER\nThis website is not affiliated with or endorsed by Facebook, Meta Platforms, Inc., or any other social media platform. All platform trademarks are the property of their respective owners."
+}

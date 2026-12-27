@@ -14,8 +14,8 @@ const IMG = {
   payment: ['payment_hero.jpg', 1344, 768, ''],
   portal: ['portal_hero.jpg', 1344, 768, ''],
 };
-const TEL = { type: 'PhoneLink', phoneNumber: '+15551234567' };
-const esc = (s) => s.replace(/&/g, '&amp;');
+const TEL = { type: 'PhoneLink', phoneNumber: '+18553965090' };
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 // ---- element constructors
 const T = (st, text, o = {}) => ({ k: 'text', st, text, ...o });
@@ -51,7 +51,7 @@ function build(page) {
       used.add('WRichText');
       let html;
       if (el.list) html = '<ul>' + el.list.map((i) => `<li><p>${esc(i)}</p></li>`).join('') + '</ul>';
-      else html = `<${TAG[el.st]}>${esc(el.text)}</${TAG[el.st]}>`;
+      else html = el.text.split('\n').map((l) => l.trim()).filter(Boolean).map((l) => `<${TAG[el.st]}>${esc(l)}</${TAG[el.st]}>`).join('');
       jsx.push(`${ind}<WRichText className="${cls}" richText={{ html: ${JSON.stringify(html)}, id: 'dataItem-${cls}', type: 'Builder.RichText' }} />`);
       const w = el.w || 100;
       rule(lay, '.' + cls, [...ref(D), `width: ${w}%`, 'height: auto', 'min-width: 0px', ...place(), `margin-top: ${sp(0)}`, `margin-bottom: ${sp(gap)}`, `margin-left: ${sp(0)}`, `margin-right: ${sp(0)}`]);

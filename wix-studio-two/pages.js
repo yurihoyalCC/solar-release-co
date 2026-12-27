@@ -1,6 +1,9 @@
 module.exports = ({ T, UL, PIC, BTN, ROW, V, C, TEL }) => {
   const CONTACT = { type: 'AnchorLink', pageId: 'c1dmp', anchorDataId: 'anchors-contact', anchorName: 'Contact' };
   const HOME = { target: '_self', href: '/' };
+  const ZOHO_FORM = 'https://forms.zohopublic.com/solarreleaseco/form/AdditionalCaseDocumentCollection/formperma/zWlziwIrIc2gUN_KB4hJ_Fh5ullHysO0tx2hGvbTgFs';
+  const legal = require('./legal.json');
+  const legalPage = (key, slug, name, id, prefix) => ({ slug, name, id, title: legal[key].title, prefix, sections: [V('navy', [T('h1', legal[key].title.toUpperCase(), { w: 80 })], { center: true, py: 80 }), V('white', legal[key].blocks.map((b) => T(b.st, b.text, { w: 80, color: b.st === 'h5' ? 'navy' : undefined })))] });
   const DISCLAIMER = 'Solar Release Co. is a consumer advocacy organization and not a law firm. Legal services are provided separately by independent, licensed attorneys through direct engagement if your case qualifies.';
   const card = (title, body, o = {}) => ({ card: o.card || 'white', els: [T('h6', title), T('p2', body)], ...o });
 
@@ -89,9 +92,9 @@ module.exports = ({ T, UL, PIC, BTN, ROW, V, C, TEL }) => {
         T('h2', 'START YOUR FREE FRAUD INVESTIGATION TODAY', { w: 70 }),
         T('p1', "Tell us what happened. We'll review your situation and outline next steps—no cost, no obligation.", { w: 60 }),
         T('eyebrow', 'Prefer to call?'),
-        T('h3', '(555) 123-4567', { mb: 6 }),
+        T('h3', '(855) 396-5090', { mb: 6 }),
         T('p3', 'Mon–Fri 9am–6pm'),
-        BTN('Call Now', 'primary', TEL),
+        ROW([BTN('Call Now', 'primary', TEL), BTN('Free Case Review Form', 'secondary', { type: 'ExternalLink', url: ZOHO_FORM, target: '_blank' })]),
       ], { anchor: 'Contact' }),
     ],
   };
@@ -176,7 +179,7 @@ module.exports = ({ T, UL, PIC, BTN, ROW, V, C, TEL }) => {
     slug: 'payment', name: 'Payment', id: 'pgpayment', title: 'Payment', prefix: 'ps',
     sections: [
       hero('payment', 'Secure checkout', 'SECURE PAYMENT PORTAL', 'Fast, secure online payment for your Solar Release Co. case services.', 'Secure checkout • Simple payment process • Support available'),
-      V('cloud', [T('h2', 'PAYMENT DETAILS'), T('p1', 'Complete your payment securely', { w: 60 }), T('p2', 'Your payment amount is based on your case tier and service level as discussed with your Case Manager.', { w: 60 })], { center: true }),
+      V('cloud', [T('h2', 'PAYMENT DETAILS'), T('p1', 'Complete your payment securely', { w: 60 }), T('p2', 'Your payment amount is based on your case tier and service level as discussed with your Case Manager.', { w: 60 }), BTN('Apply for Financing', 'primary', { type: 'ExternalLink', url: 'https://flexxbuy.com/solar-release-co/', target: '_blank' })], { center: true }),
       C('white', 3, [
         { row: 1, col: [1, 3], els: [T('h2', 'WHAT YOUR PAYMENT COVERS')] },
         { row: 2, col: [1, 1], ...card('CONSUMER ADVOCACY SERVICES', 'Dedicated support throughout your case.', { card: 'cloud' }) },
@@ -200,8 +203,8 @@ module.exports = ({ T, UL, PIC, BTN, ROW, V, C, TEL }) => {
       ]),
       C('white', 2, [
         { row: 1, col: [1, 2], els: [T('h2', 'NEED PAYMENT ASSISTANCE?'), T('p1', 'If you have questions about your payment amount, alternate payment methods, or your case status, our team is here to help.', { w: 70 })] },
-        { row: 2, col: [1, 1], card: 'cloud', els: [T('h6', 'CALL SUPPORT'), BTN('(555) 123-4567', 'secondary', TEL)] },
-        { row: 2, col: [2, 2], card: 'cloud', els: [T('h6', 'EMAIL CLIENT CARE'), BTN('support@solarrelease.co', 'secondary', { type: 'EmailLink', recipient: 'support@solarrelease.co', subject: '' })] },
+        { row: 2, col: [1, 1], card: 'cloud', els: [T('h6', 'CALL SUPPORT'), BTN('(855) 396-5090', 'secondary', TEL)] },
+        { row: 2, col: [2, 2], card: 'cloud', els: [T('h6', 'EMAIL CLIENT CARE'), BTN('clientcare@solarreleaseco.com', 'secondary', { type: 'EmailLink', recipient: 'clientcare@solarreleaseco.com', subject: '' })] },
         { row: 3, col: [1, 2], els: [T('p3', 'Business Hours: Monday–Friday, 9am–6pm EST')] },
       ], { gap: 24 }),
       V('cloud', [T('h2', 'COMPLETE YOUR PAYMENT SECURELY', { w: 70 }), T('p1', 'Your case matters. Make your payment quickly and securely online, or contact our team if you need assistance.', { w: 60 }), BTN('Call Support', 'primary', TEL)], { center: true }),
@@ -213,11 +216,11 @@ module.exports = ({ T, UL, PIC, BTN, ROW, V, C, TEL }) => {
     sections: [
       hero('portal', 'Secure access', 'SECURE CLIENT PORTAL', 'Access your case updates, upload documents, review next steps, and stay connected with your Solar Release Co. team.'),
       C('cloud', 2, [
-        { row: 1, col: [1, 1], card: 'white', els: [T('h5', 'CLIENT LOGIN'), T('p2', 'Enter your credentials to access your case'), T('p3', "Don't have portal access yet?")] },
+        { row: 1, col: [1, 1], card: 'white', els: [T('h5', 'CLIENT LOGIN'), T('p2', 'Enter your credentials to access your case'), BTN('Client Portal', 'primary', { type: 'ExternalLink', url: 'https://solarreleaseco.zcrmportals.com/portal/SolarReleaseCo/crm/login.sas', target: '_blank' }), T('p3', "Don't have portal access yet?")] },
         { row: 1, col: [2, 2], card: 'white', els: [T('h6', 'WHAT YOU CAN DO INSIDE THE PORTAL'), UL(['View your case status', 'Upload requested documents', 'Review your fraud report progress', 'See next steps', 'Contact your team'], { st: 'p2', color: 'navy' }), T('h6', 'Secure & Encrypted', { mb: 6 }), T('p2', 'Your information is protected with industry-standard encryption.')] },
       ], { gap: 24 }),
       V('white', [T('eyebrow', 'Secure access • Encrypted portal • Case updates in one place • Easy document submission', { color: 'navy' }), T('p3', 'Important: Solar Release Co. is a consumer advocacy organization and not a law firm. Legal services, when applicable, are provided separately by independent licensed attorneys under a direct engagement agreement.', { w: 70 })], { center: true }),
     ],
   };
-  return [home, about, services, payment, portal];
+  return [home, about, services, payment, portal, legalPage('terms', 'terms-of-service', 'TermsOfService', 'pgterms', 'ts'), legalPage('privacy', 'privacy-policy', 'PrivacyPolicy', 'pgprivacy', 'pv'), legalPage('refund', 'refund-policy', 'RefundPolicy', 'pgrefund', 'rf'), legalPage('accessibility', 'accessibility-statement', 'AccessibilityStatement', 'pgaccess', 'ac')];
 };
