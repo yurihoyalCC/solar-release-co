@@ -3,7 +3,7 @@ module.exports = ({ T, UL, PIC, BTN, ROW, V, C, TEL }) => {
   const HOME = { target: '_self', href: '/' };
   const ZOHO_FORM = 'https://forms.zohopublic.com/solarreleaseco/form/AdditionalCaseDocumentCollection/formperma/zWlziwIrIc2gUN_KB4hJ_Fh5ullHysO0tx2hGvbTgFs';
   const legal = require('./legal.json');
-  const legalPage = (key, slug, name, id, prefix) => ({ slug, name, id, title: legal[key].title, prefix, sections: [V('navy', [T('h1', legal[key].title.toUpperCase(), { w: 80 })], { center: true, py: 80 }), V('white', legal[key].blocks.map((b) => T(b.st, b.text, { w: 80, color: b.st === 'h5' ? 'navy' : undefined })))] });
+  const legalPage = (key, slug, name, id, prefix) => ({ slug, name, id, title: legal[key].title, prefix, animate: false, sections: [V('navy', [T('h1', legal[key].title.toUpperCase(), { w: 80 })], { center: true, py: 80 }), V('white', legal[key].blocks.map((b) => T(b.st, b.text, { w: 80, color: b.st === 'h5' ? 'navy' : undefined })))] });
   const DISCLAIMER = 'Solar Release Co. is a consumer advocacy organization and not a law firm. Legal services are provided separately by independent, licensed attorneys through direct engagement if your case qualifies.';
   const card = (title, body, o = {}) => ({ card: o.card || 'white', els: [T('h6', title), T('p2', body)], ...o });
 

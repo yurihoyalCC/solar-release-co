@@ -33,6 +33,8 @@ const BG = { white: 'var(--wst-base-1-color)', navy: 'var(--wst-base-2-color)', 
 function build(page) {
   const jsx = [], lay = [], layM = [], sty = [], styM = [];
   const used = new Set();
+  const anim = [];
+  const animate = (cls, pos, isImg) => { if (page.animate === false) return; anim.push({ cls, delay: Math.min((pos.row - 1) * 100, 600), duration: isImg ? 900 : 700, direction: (isImg && pos.side) || 'bottom', parallax: isImg && cls === 'hs1-c2-e1' }); };
   const unmappedAdd = {};
   const rule = (arr, sel, lines, target) => {
     let s = `${sel} {\n` + lines.map((l) => '    ' + l + ';').join('\n');
@@ -52,7 +54,8 @@ function build(page) {
       let html;
       if (el.list) html = '<ul>' + el.list.map((i) => `<li><p>${esc(i)}</p></li>`).join('') + '</ul>';
       else html = el.text.split('\n').map((l) => l.trim()).filter(Boolean).map((l) => `<${TAG[el.st]}>${esc(l)}</${TAG[el.st]}>`).join('');
-      jsx.push(`${ind}<WRichText className="${cls}" richText={{ html: ${JSON.stringify(html)}, id: 'dataItem-${cls}', type: 'Builder.RichText' }} />`);
+      animate(cls, pos, false);
+      jsx.push(`${ind}<WRichText id="${cls}" className="${cls}" richText={{ html: ${JSON.stringify(html)}, id: 'dataItem-${cls}', type: 'Builder.RichText' }} />`);
       const w = el.w || 100;
       rule(lay, '.' + cls, [...ref(D), `width: ${w}%`, 'height: auto', 'min-width: 0px', ...place(), `margin-top: ${sp(0)}`, `margin-bottom: ${sp(gap)}`, `margin-left: ${sp(0)}`, `margin-right: ${sp(0)}`]);
       rule(layM, '.' + cls, [...ref(M), 'width: 100%', 'height: auto', 'min-width: 0px', ...place(), 'margin-top: 0px', `margin-bottom: ${Math.round(gap * 0.8)}px`, 'margin-left: 0px', 'margin-right: 0px']);
@@ -69,19 +72,22 @@ function build(page) {
     } else if (el.k === 'img') {
       used.add('Image');
       const [f, w, h, alt] = IMG[el.key];
+      animate(cls, pos, true);
       jsx.push(`${ind}<Image id="${cls}" className="${cls}" displayMode={'fill'} image={{ name: '${f}', uri: '${RAW + f}', width: ${w}, height: ${h}, alt: ${JSON.stringify(alt)}, type: 'Builder.Image' }} />`);
       const ar = el.ar || 1.15;
       rule(lay, '.' + cls, [...ref(D), 'width: 100%', `aspect-ratio: 1 / ${ar}`, 'max-width: 99999px', 'max-height: 99999px', ...place(), `margin-top: ${sp(0)}`, `margin-bottom: ${sp(gap)}`, `margin-left: ${sp(0)}`, `margin-right: ${sp(0)}`]);
       rule(layM, '.' + cls, [...ref(M), 'width: 100%', 'aspect-ratio: 1 / 0.9', 'max-width: 99999px', 'max-height: 99999px', ...place(), 'margin-top: 0px', `margin-bottom: ${gap}px`, 'margin-left: 0px', 'margin-right: 0px']);
       rule(sty, '.' + cls, [...ref(D), '--border-radius: 14px']);
     } else if (el.k === 'btn') {
-      button(el, cls, ind);
+      animate(cls, pos, false);
+      button(el, cls, ind, true);
       const w = btnW(el.label);
       rule(lay, '.' + cls, [...ref(D), `width: ${sp(w)}`, 'height: auto', 'min-width: 0px', ...place(), `margin-top: ${sp(8)}`, `margin-bottom: ${sp(gap)}`, `margin-left: ${sp(0)}`, `margin-right: ${sp(0)}`]);
       rule(layM, '.' + cls, [...ref(M), 'width: 100%', 'height: auto', 'min-width: 0px', ...place(), 'margin-top: 6px', `margin-bottom: ${gap}px`, 'margin-left: 0px', 'margin-right: 0px']);
     } else if (el.k === 'row') {
       used.add('BoxContainer');
-      jsx.push(`${ind}<BoxContainer className="${cls}" children={`);
+      animate(cls, pos, false);
+      jsx.push(`${ind}<BoxContainer id="${cls}" className="${cls}" children={`);
       jsx.push(`${ind}    <InternalContainer className="${cls}-ic">`);
       el.btns.forEach((b, i) => {
         const bc = `${cls}-b${i + 1}`;
@@ -105,10 +111,10 @@ function build(page) {
     }
   }
   const btnW = (label) => Math.round(label.length * 9.2 + 64);
-  function button(b, cls, ind) {
+  function button(b, cls, ind, withId) {
     used.add('Button');
     const link = b.link.type ? { ...b.link, id: 'dataItem-' + cls + '-link' } : b.link;
-    jsx.push(`${ind}<Button className="${cls}" label={${JSON.stringify(b.label)}} link={${JSON.stringify(link)}} />`);
+    jsx.push(`${ind}<Button ${withId ? `id="${cls}" ` : ''}className="${cls}" label={${JSON.stringify(b.label)}} link={${JSON.stringify(link)}} />`);
     const slot = b.kind === 'secondary' ? 'secondary' : 'primary';
     sty.push(`.${cls} {\n    @apply --button-${slot};\n    --preset: baseButton;\n}`);
     sty.push(`.${cls} .label {\n    @apply --button-${slot}-label;\n}`);
@@ -171,7 +177,8 @@ function build(page) {
           rule(sty, `.${cc}-bg`, [...ref(D), `--backgroundColor: ${BG[card]}`, '--backgroundImage: none', '--backgroundColorOpacity: 1']);
           rule(sty, `.${cc}-ic`, [...ref(D), '--borderStartStartRadius: 14px', '--borderStartEndRadius: 14px', '--borderEndStartRadius: 14px', '--borderEndEndRadius: 14px']);
         }
-        c.els.forEach((el, i) => leaf(el, `${cc}-e${i + 1}`, cdark, { row: i + 1, last: i === n - 1, alignC: c.center }, ind + '        '));
+        const side = s.cols === 2 && n === 1 && c.els[0].k === 'img' ? (a === 1 ? 'left' : 'right') : undefined;
+        c.els.forEach((el, i) => leaf(el, `${cc}-e${i + 1}`, cdark, { row: i + 1, last: i === n - 1, alignC: c.center, side }, ind + '        '));
         jsx.push(`${ind}    </InternalContainer>`);
         jsx.push(`${ind}} />`);
       });
@@ -325,7 +332,17 @@ ${jsx.join('\n')}
     --backgroundImage: none
 }
 ` + sty.join('\n') + '\n@media (--variants-mqxfr2bo1) {\n' + styM.map(indent).join('\n') + '\n}\n';
-  return { structure, layout, style, unmappedAdd };
+  let interactions = null;
+  if (anim.length) {
+    const list = [];
+    for (const a of anim) {
+      const sel = '.' + a.cls;
+      list.push({ trigger: 'viewEnter', key: a.cls, selector: sel, params: { threshold: 0.15 }, effects: [{ key: a.cls, selector: sel, effectId: `effects-${a.cls}-in`, fill: 'backwards', delay: a.delay, duration: a.duration, easing: 'cubicOut', namedEffect: { type: 'FloatIn', direction: a.direction } }] });
+      if (a.parallax) list.push({ trigger: 'viewProgress', key: a.cls, selector: sel, effects: [{ key: a.cls, selector: sel, effectId: `effects-${a.cls}-parallax`, fill: 'both', rangeStart: { name: 'cover', offset: { value: 0, unit: 'percentage' } }, rangeEnd: { name: 'cover', offset: { value: 100, unit: 'percentage' } }, namedEffect: { type: 'ParallaxScroll', speed: 0.1 } }] });
+    }
+    interactions = "import type {IInteractionsServiceConfig} from '@wix/site-service-interactions'\n\nexport const interactions: IInteractionsServiceConfig = " + JSON.stringify({ effects: {}, interactions: list }, null, 4) + '\n';
+  }
+  return { structure, layout, style, unmappedAdd, interactions };
 }
 
 const pages = require('./pages.js')({ T, UL, PIC, BTN, ROW, V, C, TEL });
@@ -341,6 +358,7 @@ for (const p of pages) {
   fs.writeFileSync(path.join(dir, 'layout.css'), r.layout);
   fs.writeFileSync(path.join(dir, 'style.css'), r.style);
   fs.writeFileSync(path.join(dir, 'unmapped.add.json'), JSON.stringify(r.unmappedAdd, null, 4));
+  if (r.interactions) fs.writeFileSync(path.join(dir, 'interactions.ts'), r.interactions);
   fs.writeFileSync(path.join(dir, 'meta.json'), JSON.stringify({ slug: p.slug, name: p.name, id: p.id }));
   console.log(p.slug, 'sections', p.sections.length, 'bytes', r.structure.length + r.layout.length + r.style.length);
 }

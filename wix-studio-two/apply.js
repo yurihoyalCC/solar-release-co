@@ -97,7 +97,15 @@ if (mode === 'pages') {
       wr(`${g}/${meta.name}.jsx`, rd(`${g}/${meta.name}.jsx`).replace('function Home()', `function ${meta.name}()`).replace("'./Home.css'", `'./${meta.name}.css'`));
       wr(`${g}/index.jsx`, rd(`${g}/index.jsx`).replace('./Home.jsx', `./${meta.name}.jsx`));
     }
-    for (const f of ['structure.jsx', 'layout.css', 'style.css']) wr(`${dir}/${f}`, rd(`${G}/${slug}/${f}`));
+    // keep media already uploaded to this site: reuse its ids instead of the source image addresses
+    const media = {};
+    if (fs.existsSync(`${dir}/structure.jsx`)) for (const m of rd(`${dir}/structure.jsx`).matchAll(/name: '([^']+)'[^}]*?uri: '([^']+)'/g)) if (!m[2].startsWith('http')) media[m[1]] = m[2];
+    for (const f of ['layout.css', 'style.css']) wr(`${dir}/${f}`, rd(`${G}/${slug}/${f}`));
+    wr(`${dir}/structure.jsx`, rd(`${G}/${slug}/structure.jsx`).replace(/name: '([^']+)', uri: '(https:[^']+)'/g, (all, n) => (media[n] ? `name: '${n}', uri: '${media[n]}'` : all)));
+    if (fs.existsSync(`${G}/${slug}/interactions.ts`)) {
+      wr(`${dir}/servicesConfigs/interactions.ts`, rd(`${G}/${slug}/interactions.ts`));
+      wr(`${dir}/servicesConfigs/index.ts`, "import {interactions} from './interactions'\n\nexport default {\n    '@wix/site-service-interactions': interactions\n}\n");
+    }
     const add = JSON.parse(rd(`${G}/${slug}/unmapped.add.json`));
     const um = JSON.parse(rd(`${dir}/unmapped.json`));
     if (slug === '(home)') delete um.components['comp-mv6f7ikg'];
