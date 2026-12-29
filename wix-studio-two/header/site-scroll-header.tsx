@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { FC, KeyboardEvent } from 'react';
 import clsx from 'clsx';
-import { useCurrentUrl } from '@wix/react-component-utils';
+import { useCurrentPageId, useCurrentUrl, useMainPageId } from '@wix/react-component-utils';
 import type { Link } from '@wix/editor-react-types';
 import styles from './site-scroll-header.module.css';
 import type { SiteScrollHeaderProps } from './site-scroll-header.props';
@@ -23,6 +23,8 @@ const SiteScrollHeader: FC<SiteScrollHeaderProps> = (props) => {
     id, className, direction, brandLabel, brandLink, links, portalLabel, portalLink,
     callLabel, callLink, scrollThreshold, isScrolled, isOpen, runtimeEnabled = true, elementProps,
   } = props;
+  const currentPageId = useCurrentPageId();
+  const mainPageId = useMainPageId();
   const currentUrl = useCurrentUrl();
   const [pastThreshold, setPastThreshold] = useState(false);
   const [open, setOpen] = useState(Boolean(isOpen));
@@ -50,8 +52,9 @@ const SiteScrollHeader: FC<SiteScrollHeaderProps> = (props) => {
     };
   }, [threshold, runtimeEnabled]);
 
-  // Navy bar at the top of the page, white bar once the page has scrolled past the threshold.
-  const scrolled = Boolean(isScrolled || (runtimeEnabled && pastThreshold));
+  // The see-through bar belongs to the home page, where the site pins the header over the hero; other pages keep the solid bar.
+  const isHome = currentPageId === mainPageId;
+  const solid = Boolean(isScrolled || (runtimeEnabled && (pastThreshold || !isHome)));
   const currentPath = pathOf(currentUrl, currentUrl);
   const isCurrent = (link: Link | undefined): boolean => {
     const path = pathOf(link?.href, currentUrl);
@@ -71,21 +74,21 @@ const SiteScrollHeader: FC<SiteScrollHeaderProps> = (props) => {
       onKeyDown={onKeyDown}
       className={clsx(
         'site-scroll-header', styles.root, styles.fallbackDirection,
-        scrolled && 'site-scroll-header--is-scrolled', className,
+        solid && 'site-scroll-header--is-scrolled', className,
       )}
     >
       <div
         {...elementProps?.siteScrollHeaderSurface}
         className={clsx(
           'site-scroll-header-surface', styles.surface,
-          scrolled && 'site-scroll-header-surface--scrolled', elementProps?.siteScrollHeaderSurface?.className,
+          solid && 'site-scroll-header-surface--solid', elementProps?.siteScrollHeaderSurface?.className,
         )}
       >
         <div className={styles.bar}>
           <a
             {...elementProps?.siteScrollHeaderBrand}
             className={clsx(
-              'site-scroll-header-brand', styles.brand, scrolled && 'site-scroll-header-brand--scrolled',
+              'site-scroll-header-brand', styles.brand, solid && 'site-scroll-header-brand--light',
               elementProps?.siteScrollHeaderBrand?.className,
             )}
             href={brandLink?.href}
@@ -107,7 +110,7 @@ const SiteScrollHeader: FC<SiteScrollHeaderProps> = (props) => {
                   {...elementProps?.siteScrollHeaderLink}
                   key={`${item.link?.href ?? ''}-${item.label ?? ''}-${index}`}
                   className={clsx(
-                    'site-scroll-header-link', styles.link, scrolled && 'site-scroll-header-link--scrolled',
+                    'site-scroll-header-link', styles.link, solid && 'site-scroll-header-link--light',
                     isCurrent(item.link) && 'site-scroll-header-link--current',
                     elementProps?.siteScrollHeaderLink?.className,
                   )}
@@ -123,7 +126,7 @@ const SiteScrollHeader: FC<SiteScrollHeaderProps> = (props) => {
             <a
               {...elementProps?.siteScrollHeaderPortal}
               className={clsx(
-                'site-scroll-header-portal', styles.portal, scrolled && 'site-scroll-header-portal--scrolled',
+                'site-scroll-header-portal', styles.portal, solid && 'site-scroll-header-portal--light',
                 elementProps?.siteScrollHeaderPortal?.className,
               )}
               href={portalLink?.href}
@@ -153,7 +156,7 @@ const SiteScrollHeader: FC<SiteScrollHeaderProps> = (props) => {
             type="button"
             {...menuButtonProps}
             className={clsx(
-              'site-scroll-header-menu-button', styles.menuButton, scrolled && 'site-scroll-header-menu-button--scrolled',
+              'site-scroll-header-menu-button', styles.menuButton, solid && 'site-scroll-header-menu-button--light',
               menuButtonProps.className,
             )}
             aria-label={menuA11y?.ariaLabel}
