@@ -61,6 +61,7 @@ const SiteScrollHeader: FC<SiteScrollHeaderProps> = (props) => {
     const path = pathOf(link?.href, currentUrl);
     return path !== undefined && path === currentPath;
   };
+  const items = links ?? [];
   const panelId = `${id}-panel`;
   const { a11y: menuA11y, ...menuButtonProps } = elementProps?.siteScrollHeaderMenuButton ?? {};
   const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
@@ -108,7 +109,7 @@ const SiteScrollHeader: FC<SiteScrollHeaderProps> = (props) => {
                 elementProps?.siteScrollHeaderNavigation?.className,
               )}
             >
-              {links.map((item, index) => (
+              {items.map((item, index) => (
                 <a
                   {...elementProps?.siteScrollHeaderLink}
                   key={`${item.link?.href ?? ''}-${item.label ?? ''}-${index}`}
@@ -188,7 +189,7 @@ const SiteScrollHeader: FC<SiteScrollHeaderProps> = (props) => {
             elementProps?.siteScrollHeaderPanel?.className,
           )}
         >
-          {links.map((item, index) => (
+          {items.map((item, index) => (
             <a
               {...elementProps?.siteScrollHeaderPanelLink}
               key={`${item.link?.href ?? ''}-${item.label ?? ''}-${index}`}

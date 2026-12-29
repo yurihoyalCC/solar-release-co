@@ -24,8 +24,13 @@ const pick = (re, what) => { const m = structure.match(re); if (!m) throw new Er
 const section = pick(/<HeaderSection id="([^"]+)"/, 'section id');
 const inner = pick(/<InternalContainer\s+id="([^"]+)"/, 'container id');
 const bg = pick(/backgroundLayer=\{\[<Background id="([^"]+)"/, 'background id');
-fs.mkdirSync('/tmp/hdr-backup', { recursive: true });
-for (const f of ['structure.jsx', 'layout.css', 'style.css', 'unmapped.json']) fs.copyFileSync(`${H}/${f}`, `/tmp/hdr-backup/${f}`);
+// keep one copy of the header as the editor left it (never overwritten by a second run)
+if (!fs.existsSync('/tmp/hdr-backup/structure.jsx')) {
+  fs.mkdirSync('/tmp/hdr-backup/servicesConfigs', { recursive: true });
+  for (const f of ['structure.jsx', 'layout.css', 'style.css', 'unmapped.json', 'servicesConfigs/index.ts', 'servicesConfigs/interactions.ts']) if (fs.existsSync(`${H}/${f}`)) fs.copyFileSync(`${H}/${f}`, `/tmp/hdr-backup/${f}`);
+}
+// the old header's animations name elements that are being replaced
+if (fs.existsSync(`${H}/servicesConfigs/interactions.ts`)) wr(`${H}/servicesConfigs/interactions.ts`, "import type {IInteractionsServiceConfig} from '@wix/site-service-interactions'\n\nexport const interactions: IInteractionsServiceConfig = {\n    effects: {},\n    interactions: []\n}\n");
 
 wr(`${H}/structure.jsx`, `import { Header } from '@wix/origami-system-components/Header'
 import { HeaderSection } from '@wix/origami-system-components/HeaderSection'
@@ -42,7 +47,7 @@ export const Structure = ({ id, className }) => (
                 className="${inner}"
                 backgroundLayer={[<Background id="${bg}" className="${bg}" />]}
             >
-                <SiteScrollHeader className="site-hdr" />
+                <SiteScrollHeader id="site-hdr" className="site-hdr" />
             </InternalContainer>
         </HeaderSection>
     </Header>

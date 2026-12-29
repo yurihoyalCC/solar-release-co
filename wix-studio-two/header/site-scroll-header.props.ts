@@ -8,7 +8,7 @@ export type SiteScrollHeaderProps = {
   a11y?: A11y;
   brandLabel?: string;
   brandLink?: Link;
-  links: Array<{ label?: string; link?: Link }>;
+  links?: Array<{ label?: string; link?: Link }>;
   portalLabel?: string;
   portalLink?: Link;
   callLabel?: string;
