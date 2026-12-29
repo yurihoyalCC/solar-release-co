@@ -52,10 +52,9 @@ const SiteScrollHeader: FC<SiteScrollHeaderProps> = (props) => {
     };
   }, [threshold, runtimeEnabled]);
 
-  // The see-through bar belongs to the home page; every other page keeps the solid bar and its own space.
+  // The see-through bar belongs to the home page, where the site pins the header over the hero; other pages keep the solid bar.
   const isHome = currentPageId === mainPageId;
   const solid = Boolean(isScrolled || (runtimeEnabled && (pastThreshold || !isHome)));
-  const reserve = runtimeEnabled && !isHome;
   const currentPath = pathOf(currentUrl, currentUrl);
   const isCurrent = (link: Link | undefined): boolean => {
     const path = pathOf(link?.href, currentUrl);
@@ -78,13 +77,10 @@ const SiteScrollHeader: FC<SiteScrollHeaderProps> = (props) => {
         solid && 'site-scroll-header--is-scrolled', className,
       )}
     >
-      <div className={styles.spacerBox} hidden={!reserve} aria-hidden="true">
-        <div className={styles.spacer} />
-      </div>
       <div
         {...elementProps?.siteScrollHeaderSurface}
         className={clsx(
-          'site-scroll-header-surface', styles.surface, runtimeEnabled && styles.pinned,
+          'site-scroll-header-surface', styles.surface,
           solid && 'site-scroll-header-surface--solid', elementProps?.siteScrollHeaderSurface?.className,
         )}
       >

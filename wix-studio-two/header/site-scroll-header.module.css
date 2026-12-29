@@ -8,16 +8,6 @@
   pointer-events: auto;
 }
 
-.spacerBox {
-  box-sizing: border-box;
-  container-type: inline-size;
-}
-
-.spacer {
-  box-sizing: border-box;
-  block-size: 64px;
-}
-
 .surface:global(.site-scroll-header-surface--solid) {
   background-color: rgb(11 26 62 / 95%);
   box-shadow: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%);
@@ -31,13 +21,6 @@
   container-type: inline-size;
   background-color: transparent;
   transition: background-color 300ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 300ms cubic-bezier(0.4, 0, 0.2, 1), backdrop-filter 300ms cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.pinned {
-  position: fixed;
-  inset-block-start: 0;
-  inset-inline: 0;
-  z-index: 1000;
 }
 
 .bar {
@@ -291,10 +274,6 @@
 }
 
 @container (min-width: 1024px) {
-  .spacer {
-    block-size: 80px;
-  }
-
   .bar {
     min-block-size: 80px;
     padding-inline: 48px;
